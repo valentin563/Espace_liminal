@@ -3,6 +3,7 @@ import AFRAME from "aframe";
 import "./style.css";
 import "./components/taille-auto.js";
 import { placerModeles } from "./scene/placerModeles.js";
+import { lancerSonAmbiance } from "./scene/sonAmbiance.js";
 
 const THREE = AFRAME.THREE; // à utiliser dans vos composants
 
@@ -13,3 +14,5 @@ if (scene.hasLoaded) {
 } else {
     scene.addEventListener("loaded", () => placerModeles(scene));
 }
+
+lancerSonAmbiance();

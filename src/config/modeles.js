@@ -11,8 +11,8 @@ export const MODE_GALERIE = false;
 // --- Radio ---
 export const RADIO = {
     fichier: "Radio by Quaternius - TPqvwkyWdV.glb",
-    position: "0 0 -6",   // au sol, sous le 2e néon
-    rotation: "0 0 0",
+    position: "0 0.04 -9 ",   // au sol, sous le 2e néon
+    rotation: "-90 30 0",
     taille: 0.45,         // plus grande dimension au sol, en mètres
 };
 

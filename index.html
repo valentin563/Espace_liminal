@@ -41,21 +41,21 @@
     <a-box position="5.5 0.006 -7" width="5" height="0.01" depth="0.12" color="#d6d6d6"></a-box>
     <a-box position="5.5 0.006 -10" width="5" height="0.01" depth="0.12" color="#d6d6d6"></a-box>
 
-    <!-- Néons : un au-dessus de la caméra de départ (z = 0), un au-dessus de la future radio (z = -6) -->
+    <!-- Néons : un au-dessus de la caméra de départ (z = 0), un au-dessus de la future radio (z = -9) -->
     <a-box position="0 2.675 0" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"></a-box>
-    <a-box position="0 2.675 -6" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"></a-box>
+    <a-box position="0 2.675 -9" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"></a-box>
 
-    <!-- Cônes de lumière visibles (du néon jusqu'au sol) -->
+    <!-- Cônes de lumière visibles (du néon jusqu'au sol)
     <a-cone position="0 1.325 0" height="2.65" radius-top="0.15" radius-bottom="1.2" open-ended="true"
       material="color: #ffffff; shader: flat; transparent: true; opacity: 0.12; side: double; depthWrite: false"></a-cone>
-    <a-cone position="0 1.325 -6" height="2.65" radius-top="0.15" radius-bottom="1.2" open-ended="true"
-      material="color: #ffffff; shader: flat; transparent: true; opacity: 0.12; side: double; depthWrite: false"></a-cone>
+    <a-cone position="0 1.325 -9" height="2.65" radius-top="0.15" radius-bottom="1.2" open-ended="true"
+      material="color: #ffffff; shader: flat; transparent: true; opacity: 0.12; side: double; depthWrite: false"></a-cone> -->
 
     <!-- Lumières -->
-    <a-entity light="type: ambient; intensity: 0.3"></a-entity>
-    <a-entity light="type: spot; intensity: 1.5; angle: 30; penumbra: 0.6; distance: 5" position="0 2.6 0"
+    <a-entity light="type: ambient; intensity: 0.03"></a-entity>
+    <a-entity light="type: spot; intensity: 2; angle: 50; penumbra: 1; decay: 1.5; distance: 9" position="0 2.6 0"
       rotation="-90 0 0"></a-entity>
-    <a-entity light="type: spot; intensity: 1.5; angle: 30; penumbra: 0.6; distance: 5" position="0 2.6 -6"
+    <a-entity light="type: spot; intensity: 2; angle: 50; penumbra: 1; decay: 1.5; distance: 9" position="0 2.6 -9"
       rotation="-90 0 0"></a-entity>
 
     <!-- Caméra : clic gauche maintenu + glisser pour tourner la vue, ZQSD / flèches pour avancer, pas de collision -->

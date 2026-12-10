@@ -11,19 +11,19 @@
 <body>
   <a-scene fog="type: linear; color: #808080; near: 2; far: 14" background="color: #808080">
 
-
-    <!-- Sol et plafond (13 m de long x 16 m de large, 2,7 m sous plafond) -->
-    <a-box position="0 -0.05 -6.5" width="16" height="0.1" depth="13" color="#6b6b6b"></a-box>
-    <a-box position="0 2.75 -6.5" width="16" height="0.1" depth="13" color="#9a9a9a"></a-box>
+    <!-- Sol et plafond (de z = 2 à z = -13 : 15 m de long x 16 m de large, 2,7 m sous plafond) -->
+    <a-box position="0 -0.05 -5.5" width="16" height="0.1" depth="15" color="#6b6b6b"></a-box>
+    <a-box position="0 2.75 -5.5" width="16" height="0.1" depth="15" color="#9a9a9a"></a-box>
 
     <!-- Murs -->
     <a-box position="0 1.35 -13.1" width="16" height="2.7" depth="0.2" color="#a8a8a8"></a-box>
-    <a-box position="-8.1 1.35 -6.5" width="0.2" height="2.7" depth="13" color="#b5b5b5"></a-box>
-    <a-box position="8.1 1.35 -6.5" width="0.2" height="2.7" depth="13" color="#b5b5b5"></a-box>
+    <a-box position="0 1.35 2.1" width="16" height="2.7" depth="0.2" color="#a8a8a8"></a-box>
+    <a-box position="-8.1 1.35 -5.5" width="0.2" height="2.7" depth="15" color="#b5b5b5"></a-box>
+    <a-box position="8.1 1.35 -5.5" width="0.2" height="2.7" depth="15" color="#b5b5b5"></a-box>
 
     <!-- Poutres au plafond (de 2,4 m à 2,7 m) -->
-    <a-box position="-3 2.55 -6.5" width="0.5" height="0.3" depth="13" color="#7a7a7a"></a-box>
-    <a-box position="3 2.55 -6.5" width="0.5" height="0.3" depth="13" color="#7a7a7a"></a-box>
+    <a-box position="-3 2.55 -5.5" width="0.5" height="0.3" depth="15" color="#7a7a7a"></a-box>
+    <a-box position="3 2.55 -5.5" width="0.5" height="0.3" depth="15" color="#7a7a7a"></a-box>
 
     <!-- Piliers en bord d'allée, une place sur deux (de 0 à 2,4 m, sous la poutre) -->
     <a-box position="-3 1.2 -1" width="0.4" height="2.4" depth="0.4" color="#8a8a8a"></a-box>
@@ -43,19 +43,19 @@
 
     <!-- Néons : un au-dessus de la caméra de départ (z = 0), un au-dessus de la future radio (z = -6) -->
     <a-box position="0 2.675 0" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"></a-box>
-    <a-box position="0 2.675 -8" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"></a-box>
+    <a-box position="0 2.675 -6" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"></a-box>
 
     <!-- Cônes de lumière visibles (du néon jusqu'au sol) -->
-    <!-- <a-cone position="0 1.325 0" height="2.65" radius-top="0.15" radius-bottom="1.2" open-ended="true"
+    <a-cone position="0 1.325 0" height="2.65" radius-top="0.15" radius-bottom="1.2" open-ended="true"
       material="color: #ffffff; shader: flat; transparent: true; opacity: 0.12; side: double; depthWrite: false"></a-cone>
-    <a-cone position="0 1.325 -8" height="2.65" radius-top="0.15" radius-bottom="1.2" open-ended="true"
-      material="color: #ffffff; shader: flat; transparent: true; opacity: 0.12; side: double; depthWrite: false"></a-cone> -->
+    <a-cone position="0 1.325 -6" height="2.65" radius-top="0.15" radius-bottom="1.2" open-ended="true"
+      material="color: #ffffff; shader: flat; transparent: true; opacity: 0.12; side: double; depthWrite: false"></a-cone>
 
     <!-- Lumières -->
     <a-entity light="type: ambient; intensity: 0.3"></a-entity>
     <a-entity light="type: spot; intensity: 1.5; angle: 30; penumbra: 0.6; distance: 5" position="0 2.6 0"
       rotation="-90 0 0"></a-entity>
-    <a-entity light="type: spot; intensity: 1.5; angle: 30; penumbra: 0.6; distance: 5" position="0 2.6 -8"
+    <a-entity light="type: spot; intensity: 1.5; angle: 30; penumbra: 0.6; distance: 5" position="0 2.6 -6"
       rotation="-90 0 0"></a-entity>
 
     <!-- Caméra : clic gauche maintenu + glisser pour tourner la vue, ZQSD / flèches pour avancer, pas de collision -->

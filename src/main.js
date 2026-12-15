@@ -32,10 +32,10 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 // --- Mutation : éteindre la radio ---
-// Regarder la radio et appuyer sur E : la radio se tait, les phares s'éteignent, puis les néons :
+// Regarder la radio et appuyer sur E (clavier) ou la gâchette / A / X (manettes VR) : la radio se tait, les phares s'éteignent, puis les néons :
 // noir complet. Quand la lumière revient (en grésillant), voitures et radio ont disparu.
-const DUREE_NOIR = 3000; // durée du noir complet, en millisecondes
-const ANGLE_MAX = 15; // écart max (en degrés) entre le regard et la radio
+const DUREE_NOIR = 4000; // durée du noir complet, en millisecondes
+const ANGLE_MAX = 20; // écart max (en degrés) entre le regard et la radio
 
 window.addEventListener("DOMContentLoaded", () => {
     const scene = document.querySelector("a-scene");
@@ -81,7 +81,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
     // La caméra regarde-t-elle vers la radio ?
     function regardeLaRadio() {
-        const camera = document.querySelector("[camera]").object3D;
+        // scene.camera suit le casque en VR (et la souris sur ordinateur)
+        const camera = scene.camera;
         const posCamera = new THREE.Vector3();
         const posRadio = new THREE.Vector3();
         camera.getWorldPosition(posCamera);
@@ -97,8 +98,19 @@ window.addEventListener("DOMContentLoaded", () => {
         return angle < ANGLE_MAX;
     }
 
+    // Clavier : touche E
     window.addEventListener("keydown", (evenement) => {
-        if (evenement.key.toLowerCase() !== "e") return;
+        if (evenement.key.toLowerCase() === "e") declencher();
+    });
+
+    // Manettes VR : gâchette, bouton A (droite) ou X (gauche)
+    document.querySelectorAll(".manette").forEach((manette) => {
+        ["triggerdown", "abuttondown", "xbuttondown"].forEach((bouton) => {
+            manette.addEventListener(bouton, declencher);
+        });
+    });
+
+    function declencher() {
         if (mutationFaite || !regardeLaRadio()) return;
         mutationFaite = true;
 
@@ -107,7 +119,7 @@ window.addEventListener("DOMContentLoaded", () => {
         allumerPhares(false);
 
         // 2. Un instant après, les néons s'éteignent : noir complet
-        setTimeout(() => allumerLumieres(false), 800);
+        setTimeout(() => allumerLumieres(false), 600);
 
         // 3. Pendant le noir, voitures et radio disparaissent,
         //    puis la lumière revient en grésillant (allumé, éteint, allumé)
@@ -119,5 +131,5 @@ window.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => allumerLumieres(false), 120);
             setTimeout(() => allumerLumieres(true), 300);
         }, 600 + DUREE_NOIR);
-    });
+    }
 });

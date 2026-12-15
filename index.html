@@ -63,47 +63,50 @@
          Les phares font partie du modèle (matériau émissif) : ils brillent même dans le noir.
          L'avant de la voiture est vers +z : rotation 90 = avant vers la droite, -90 = vers la gauche. -->
     <!-- Place G1 : garée en marche arrière, phares vers l'allée -->
-    <a-entity position="-5.6 0 0.6" rotation="0 94 0">
+    <a-entity class="voiture" position="-5.6 0 0.6" rotation="0 94 0">
       <a-gltf-model src="#voiture-glb"></a-gltf-model>
     </a-entity>
 
     <!-- Place D2 : phares vers l'allée -->
-    <a-entity position="5.4 0 -2.3" rotation="0 -93 0">
+    <a-entity class="voiture" position="5.4 0 -2.3" rotation="0 -93 0">
       <a-gltf-model src="#voiture-glb"></a-gltf-model>
     </a-entity>
 
     <!-- Place G3 : phares vers l'allée -->
-    <a-entity position="-5.3 0 -5.7" rotation="0 85 0">
+    <a-entity class="voiture" position="-5.3 0 -5.7" rotation="0 85 0">
       <a-gltf-model src="#voiture-glb"></a-gltf-model>
     </a-entity>
 
     <!-- Place D4 : phares vers l'allée -->
-    <a-entity position="5.6 0 -8.4" rotation="0 -88 0">
+    <a-entity class="voiture" position="5.6 0 -8.4" rotation="0 -88 0">
       <a-gltf-model src="#voiture-glb"></a-gltf-model>
     </a-entity>
 
     <!-- Place G5 : phares vers l'allée -->
-    <a-entity position="-5.5 0 -11.6" rotation="0 93 0">
+    <a-entity class="voiture" position="-5.5 0 -11.6" rotation="0 93 0">
       <a-gltf-model src="#voiture-glb"></a-gltf-model>
     </a-entity>
 
     <!-- Place D5 : garée en marche avant, phares vers le mur -->
-    <a-entity position="5.5 0 -11.3" rotation="0 88 0">
+    <a-entity class="voiture" position="5.5 0 -11.3" rotation="0 88 0">
       <a-gltf-model src="#voiture-glb"></a-gltf-model>
     </a-entity>
 
     <!-- Radio allongée sur le dos au sol, sous le 2e néon (environ 45 cm de large).
+         Regarder la radio et appuyer sur E lance la mutation (voir src/main.js).
          Son spatialisé : faible de loin, de plus en plus fort en s'approchant -->
-    <a-entity position="0 0.08 -9" rotation="-90 30 0"
+    <a-entity id="radio" position="0 0.08 -9" rotation="-90 30 0"
       sound="src: #son-radio; autoplay: true; loop: true; volume: 1.5; refDistance: 1; rolloffFactor: 1.5">
       <a-gltf-model src="#radio-glb" position="0 0 -0.044" scale="0.267 0.267 0.267"></a-gltf-model>
     </a-entity>
 
     <!-- Néons : un à 4 m derrière la caméra (z = -1), un au-dessus de la radio (z = -9) : la caméra (z = -5) est pile entre les deux.
          Son très localisé, entendu seulement en passant dessous -->
-    <a-box position="0 2.675 -1" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"
+    <a-box class="neon" position="0 2.675 -1" width="0.15" height="0.05" depth="1.2"
+      material="color: #ffffff; shader: flat"
       sound="src: #son-neon; autoplay: true; loop: true; volume: 0.8; refDistance: 0.6; rolloffFactor: 3"></a-box>
-    <a-box position="0 2.675 -9" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"
+    <a-box class="neon" position="0 2.675 -9" width="0.15" height="0.05" depth="1.2"
+      material="color: #ffffff; shader: flat"
       sound="src: #son-neon; autoplay: true; loop: true; volume: 0.8; refDistance: 0.6; rolloffFactor: 3"></a-box>
 
     <!-- Sons d'ambiance (non spatialisés : entendus partout pareil) -->
@@ -115,11 +118,11 @@
       sound="src: #son-goutte; autoplay: true; loop: true; volume: 1; refDistance: 1.5; rolloffFactor: 1.2"></a-entity>
 
     <!-- Lumières -->
-    <a-entity light="type: ambient; intensity: 0.03"></a-entity>
-    <a-entity light="type: spot; intensity: 2; angle: 50; penumbra: 1; decay: 1.5; distance: 9" position="0 2.6 -1"
-      rotation="-90 0 0"></a-entity>
-    <a-entity light="type: spot; intensity: 2; angle: 50; penumbra: 1; decay: 1.5; distance: 9" position="0 2.6 -9"
-      rotation="-90 0 0"></a-entity>
+    <a-entity class="lumiere" light="type: ambient; intensity: 0.03"></a-entity>
+    <a-entity class="lumiere" light="type: spot; intensity: 2; angle: 50; penumbra: 1; decay: 1.5; distance: 9"
+      position="0 2.6 -1" rotation="-90 0 0"></a-entity>
+    <a-entity class="lumiere" light="type: spot; intensity: 2; angle: 50; penumbra: 1; decay: 1.5; distance: 9"
+      position="0 2.6 -9" rotation="-90 0 0"></a-entity>
 
     <!-- Caméra : souris pour regarder, ZQSD / flèches pour avancer -->
     <a-entity camera position="0 1.4 -5" look-controls wasd-controls></a-entity>

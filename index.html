@@ -124,13 +124,18 @@
     <a-entity class="lumiere" light="type: spot; intensity: 2; angle: 50; penumbra: 1; decay: 1.5; distance: 9"
       position="0 2.6 -9" rotation="-90 0 0"></a-entity>
 
-    <!-- Caméra : souris pour regarder, ZQSD / flèches pour avancer -->
-    <a-entity camera position="0 1.4 -5" look-controls wasd-controls></a-entity>
+    <!-- Rig : c'est lui qui place le joueur dans le parking (au sol, à 4 m de la radio).
+         En VR, le casque remplace la position de la caméra par celle de ta tête :
+         sans rig, on apparaît en 0 0 0. Avec le rig, on apparaît bien en z = -5. -->
+    <a-entity id="rig" position="0 0 -5">
+      <!-- Caméra : souris pour regarder, ZQSD / flèches pour avancer (sur ordinateur) -->
+      <a-entity camera position="0 1.4 0" look-controls wasd-controls></a-entity>
 
-    <!-- Manettes VR : la gâchette (ou A / X) lance la mutation quand on regarde la radio.
-         Le rayon laser est masqué : c'est le regard (le casque) qui vise. -->
-    <a-entity class="manette" laser-controls="hand: right" raycaster="objects: .rien; showLine: false"></a-entity>
-    <a-entity class="manette" laser-controls="hand: left" raycaster="objects: .rien; showLine: false"></a-entity>
+      <!-- Manettes VR : la gâchette (ou A / X) lance la mutation quand on regarde la radio.
+           Le rayon laser est masqué : c'est le regard (le casque) qui vise. -->
+      <a-entity class="manette" laser-controls="hand: right" raycaster="objects: .rien; showLine: false"></a-entity>
+      <a-entity class="manette" laser-controls="hand: left" raycaster="objects: .rien; showLine: false"></a-entity>
+    </a-entity>
 
   </a-scene>
 </body>

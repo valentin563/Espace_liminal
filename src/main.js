@@ -1,18 +1,32 @@
 // src/main.js
 import AFRAME from "aframe";
 import "./style.css";
-import "./components/taille-auto.js";
-import { placerModeles } from "./scene/placerModeles.js";
-import { lancerSonAmbiance } from "./scene/sonAmbiance.js";
 
 const THREE = AFRAME.THREE; // à utiliser dans vos composants
 
-const scene = document.querySelector("a-scene");
+window.addEventListener("DOMContentLoaded", () => {
+    const ecran = document.getElementById("ecran-entree");
+    const bouton = document.getElementById("btn-entrer");
 
-if (scene.hasLoaded) {
-    placerModeles(scene);
-} else {
-    scene.addEventListener("loaded", () => placerModeles(scene));
-}
+    bouton.addEventListener("click", () => {
+        // 1. Masquer l'écran d'accueil
+        ecran.style.opacity = "0";
+        setTimeout(() => ecran.remove(), 1000);
 
-lancerSonAmbiance();
+        // 2. Réveiller le contexte audio et lancer les sons en autoplay
+        const scene = document.querySelector("a-scene");
+        if (
+            scene.audioListener &&
+            scene.audioListener.context.state === "suspended"
+        ) {
+            scene.audioListener.context.resume();
+        }
+
+        document.querySelectorAll("[sound]").forEach((el) => {
+            const comp = el.components.sound;
+            if (comp && comp.data.autoplay && !comp.isPlaying) {
+                comp.playSound();
+            }
+        });
+    });
+});

@@ -63,29 +63,84 @@
 
     <!-- Voitures (environ 4,2 m de long). Chaque entité extérieure = la place (position + rotation).
          Le a-gltf-model à l'intérieur = mise à l'échelle et recentrage du modèle.
-         Si une voiture est garée à l'envers, ajoute 180 à la 2e valeur de rotation. -->
-    <a-entity position="-5.6 0 0.6" rotation="0 -86 0">
+         Phares : petits carrés en matériau flat, ils brillent sans lumière (comme chez Carl Burton).
+         Positions et tailles mesurées sur chaque modèle : ils sont collés à la face avant, à la place des vrais phares. -->
+    <!-- Voiture Poly, garée en marche arrière : phares vers l'allée -->
+    <a-entity position="-5.6 0 0.6" rotation="0 94 0">
       <a-gltf-model src="#voiture-poly-glb" position="0 0 0.02" scale="0.0471 0.0471 0.0471"></a-gltf-model>
+      <a-box position="-0.58 0.68 2.045" width="0.14" height="0.1" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="-0.42 0.68 2.045" width="0.14" height="0.1" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.42 0.68 2.045" width="0.14" height="0.1" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.58 0.68 2.045" width="0.14" height="0.1" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
     </a-entity>
 
+    <!-- SUV, phares vers l'allée -->
     <a-entity position="5.4 0 -2.3" rotation="0 267 0">
       <a-gltf-model src="#suv-glb" position="0 0.02 0" scale="1 1 1"></a-gltf-model>
+      <a-box position="-0.76 0.64 1.96" width="0.13" height="0.14" depth="0.06"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="-0.62 0.64 1.96" width="0.13" height="0.14" depth="0.06"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.62 0.64 1.96" width="0.13" height="0.14" depth="0.06"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.76 0.64 1.96" width="0.13" height="0.14" depth="0.06"
+        material="shader: flat; color: #ffe2a8"></a-box>
     </a-entity>
 
+    <!-- Voiture rouge, phares vers l'allée -->
     <a-entity position="-5.3 0 -5.7" rotation="0 -95 0">
       <a-gltf-model src="#voiture-rouge-glb" position="0 0.58 0.13" scale="2.24 2.24 2.24"></a-gltf-model>
+      <a-box position="-0.4 0.6 -2.095" width="0.13" height="0.09" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="-0.25 0.6 -2.095" width="0.13" height="0.09" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.25 0.6 -2.095" width="0.13" height="0.09" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.4 0.6 -2.095" width="0.13" height="0.09" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
     </a-entity>
 
+    <!-- Hilux, phares vers l'allée -->
     <a-entity position="5.6 0 -8.4" rotation="0 92 0">
       <a-gltf-model src="#hilux-glb" position="0.07 -0.18 2.29" scale="0.0129 0.0129 0.0129"></a-gltf-model>
+      <a-box position="-0.68 0.78 -2.105" width="0.14" height="0.12" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="-0.52 0.78 -2.105" width="0.14" height="0.12" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.52 0.78 -2.105" width="0.14" height="0.12" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.68 0.78 -2.105" width="0.14" height="0.12" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
     </a-entity>
 
+    <!-- SUV, phares vers l'allée -->
     <a-entity position="-5.5 0 -11.6" rotation="0 93 0">
       <a-gltf-model src="#suv-glb" position="0 0.02 0" scale="1 1 1"></a-gltf-model>
+      <a-box position="-0.76 0.64 1.96" width="0.13" height="0.14" depth="0.06"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="-0.62 0.64 1.96" width="0.13" height="0.14" depth="0.06"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.62 0.64 1.96" width="0.13" height="0.14" depth="0.06"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.76 0.64 1.96" width="0.13" height="0.14" depth="0.06"
+        material="shader: flat; color: #ffe2a8"></a-box>
     </a-entity>
 
+    <!-- Voiture Poly, garée en marche avant : phares vers le mur -->
     <a-entity position="5.5 0 -11.3" rotation="0 88 0">
       <a-gltf-model src="#voiture-poly-glb" position="0 0 0.02" scale="0.0471 0.0471 0.0471"></a-gltf-model>
+      <a-box position="-0.58 0.68 2.045" width="0.14" height="0.1" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="-0.42 0.68 2.045" width="0.14" height="0.1" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.42 0.68 2.045" width="0.14" height="0.1" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
+      <a-box position="0.58 0.68 2.045" width="0.14" height="0.1" depth="0.02"
+        material="shader: flat; color: #ffe2a8"></a-box>
     </a-entity>
 
     <!-- Radio allongée sur le dos au sol, sous le 2e néon (environ 45 cm de large) -->
@@ -93,8 +148,9 @@
       <a-gltf-model src="#radio-glb" position="0 0 -0.044" scale="0.267 0.267 0.267"></a-gltf-model>
     </a-entity>
 
-    <!-- Néons : son très localisé, entendu seulement en passant dessous -->
-    <a-box position="0 2.675 0" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"
+    <!-- Néons : un à 4 m derrière la caméra (z = -1), un au-dessus de la radio (z = -9) : la caméra (z = -5) est pile entre les deux.
+         Son très localisé, entendu seulement en passant dessous -->
+    <a-box position="0 2.675 -1" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"
       sound="src: #son-neon; autoplay: true; loop: true; volume: 0.8; refDistance: 0.6; rolloffFactor: 3"></a-box>
     <a-box position="0 2.675 -9" width="0.15" height="0.05" depth="1.2" material="color: #ffffff; shader: flat"
       sound="src: #son-neon; autoplay: true; loop: true; volume: 0.8; refDistance: 0.6; rolloffFactor: 3"></a-box>
@@ -109,13 +165,13 @@
 
     <!-- Lumières -->
     <a-entity light="type: ambient; intensity: 0.03"></a-entity>
-    <a-entity light="type: spot; intensity: 2; angle: 50; penumbra: 1; decay: 1.5; distance: 9" position="0 2.6 0"
+    <a-entity light="type: spot; intensity: 2; angle: 50; penumbra: 1; decay: 1.5; distance: 9" position="0 2.6 -1"
       rotation="-90 0 0"></a-entity>
     <a-entity light="type: spot; intensity: 2; angle: 50; penumbra: 1; decay: 1.5; distance: 9" position="0 2.6 -9"
       rotation="-90 0 0"></a-entity>
 
     <!-- Caméra : souris pour regarder, ZQSD / flèches pour avancer -->
-    <a-entity camera position="0 1.4 0" look-controls wasd-controls></a-entity>
+    <a-entity camera position="0 1.4 -5" look-controls wasd-controls></a-entity>
 
   </a-scene>
 </body>

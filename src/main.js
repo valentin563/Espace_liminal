@@ -34,7 +34,7 @@ window.addEventListener("DOMContentLoaded", () => {
 // --- Mutation : éteindre la radio ---
 // Regarder la radio et appuyer sur E : la radio se tait, les phares s'éteignent, puis les néons :
 // noir complet. Quand la lumière revient (en grésillant), voitures et radio ont disparu.
-const DUREE_NOIR = 4000; // durée du noir complet, en millisecondes
+const DUREE_NOIR = 3000; // durée du noir complet, en millisecondes
 const ANGLE_MAX = 15; // écart max (en degrés) entre le regard et la radio
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -107,7 +107,7 @@ window.addEventListener("DOMContentLoaded", () => {
         allumerPhares(false);
 
         // 2. Un instant après, les néons s'éteignent : noir complet
-        setTimeout(() => allumerLumieres(false), 600);
+        setTimeout(() => allumerLumieres(false), 800);
 
         // 3. Pendant le noir, voitures et radio disparaissent,
         //    puis la lumière revient en grésillant (allumé, éteint, allumé)

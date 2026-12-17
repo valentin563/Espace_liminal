@@ -33,19 +33,20 @@ window.addEventListener("DOMContentLoaded", () => {
 
 // --- Mutation : s'approcher de la radio ---
 // Quand on arrive assez près de la radio : la radio se tait, les phares s'éteignent,
-// puis les néons : noir complet. Quand la lumière revient (en grésillant),
-// voitures et radio ont disparu.
-const DUREE_NOIR = 4000; // durée du noir complet, en millisecondes
-const DISTANCE_DECLENCHEMENT = 1; // distance à la radio (en mètres) qui lance la mutation
+// puis les néons : écran noir. Quand la lumière revient (en grésillant),
+// voitures et radio ont disparu, et le brouillard a retrouvé sa couleur du début.
+const DUREE_NOIR = 4000; // durée de l'écran noir, en millisecondes
+const DISTANCE_DECLENCHEMENT = 1.5; // distance à la radio (en mètres) qui lance la mutation
 
 window.addEventListener("DOMContentLoaded", () => {
     const scene = document.querySelector("a-scene");
     const radio = document.getElementById("radio");
     let mutationFaite = false;
 
-    // Couleurs d'origine du fond et du brouillard, pour les remettre ensuite
-    const couleurFond = scene.getAttribute("background").color;
-    const couleurBrouillard = scene.getAttribute("fog").color;
+    // Couleurs du fond et du brouillard du début (lues au moment de la mutation,
+    // quand la scène est bien chargée), pour les remettre après le noir
+    let couleurFond = null;
+    let couleurBrouillard = null;
 
     // Phares et feux des voitures : ce sont les matériaux émissifs du modèle
     function allumerPhares(allume) {
@@ -63,7 +64,8 @@ window.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Lumières (ambiante + spots) et néons, avec leur bourdonnement
+    // Lumières (ambiante + spots), néons avec leur bourdonnement, fond et brouillard.
+    // Éteint : tout passe au noir. Allumé : fond et brouillard reprennent leur couleur du début.
     function allumerLumieres(allume) {
         document.querySelectorAll(".lumiere").forEach((el) => {
             if (el.dataset.intensite === undefined) {
@@ -103,15 +105,20 @@ window.addEventListener("DOMContentLoaded", () => {
         if (mutationFaite) return;
         mutationFaite = true;
 
+        // 0. On retient les couleurs du début avant de tout passer au noir
+        couleurFond = scene.getAttribute("background").color;
+        couleurBrouillard = scene.getAttribute("fog").color;
+
         // 1. La radio se tait et les phares s'éteignent en même temps
         radio.components.sound.stopSound();
         allumerPhares(false);
 
-        // 2. Un instant après, les néons s'éteignent : noir complet
+        // 2. Un instant après, les néons s'éteignent : écran noir
         setTimeout(() => allumerLumieres(false), 600);
 
         // 3. Pendant le noir, voitures et radio disparaissent,
-        //    puis la lumière revient en grésillant (allumé, éteint, allumé)
+        //    puis la lumière revient en grésillant (allumé, éteint, allumé),
+        //    avec le brouillard de la même couleur qu'au début
         setTimeout(() => {
             document.querySelectorAll(".voiture").forEach((el) => el.setAttribute("visible", false));
             radio.setAttribute("visible", false);

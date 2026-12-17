@@ -31,11 +31,12 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// --- Mutation : éteindre la radio ---
-// Regarder la radio et appuyer sur E (clavier) ou la gâchette / A / X (manettes VR) : la radio se tait, les phares s'éteignent, puis les néons :
-// noir complet. Quand la lumière revient (en grésillant), voitures et radio ont disparu.
+// --- Mutation : s'approcher de la radio ---
+// Quand on arrive assez près de la radio : la radio se tait, les phares s'éteignent,
+// puis les néons : noir complet. Quand la lumière revient (en grésillant),
+// voitures et radio ont disparu.
 const DUREE_NOIR = 4000; // durée du noir complet, en millisecondes
-const ANGLE_MAX = 20; // écart max (en degrés) entre le regard et la radio
+const DISTANCE_DECLENCHEMENT = 1; // distance à la radio (en mètres) qui lance la mutation
 
 window.addEventListener("DOMContentLoaded", () => {
     const scene = document.querySelector("a-scene");
@@ -79,39 +80,27 @@ window.addEventListener("DOMContentLoaded", () => {
         scene.setAttribute("fog", "color", allume ? couleurBrouillard : "#000000");
     }
 
-    // La caméra regarde-t-elle vers la radio ?
-    function regardeLaRadio() {
-        // scene.camera suit le casque en VR (et la souris sur ordinateur)
-        const camera = scene.camera;
-        const posCamera = new THREE.Vector3();
+    // Distance au sol (sans tenir compte de la hauteur) entre le joueur et la radio.
+    // scene.camera suit le casque en VR et la caméra ZQSD sur ordinateur.
+    function distanceALaRadio() {
+        const posJoueur = new THREE.Vector3();
         const posRadio = new THREE.Vector3();
-        camera.getWorldPosition(posCamera);
+        scene.camera.getWorldPosition(posJoueur);
         radio.object3D.getWorldPosition(posRadio);
-
-        // Direction du regard (la caméra regarde vers son -z)
-        const regard = new THREE.Vector3(0, 0, -1).applyQuaternion(
-            camera.getWorldQuaternion(new THREE.Quaternion())
-        );
-        const versRadio = posRadio.sub(posCamera).normalize();
-
-        const angle = THREE.MathUtils.radToDeg(regard.angleTo(versRadio));
-        return angle < ANGLE_MAX;
+        return Math.hypot(posJoueur.x - posRadio.x, posJoueur.z - posRadio.z);
     }
 
-    // Clavier : touche E
-    window.addEventListener("keydown", (evenement) => {
-        if (evenement.key.toLowerCase() === "e") declencher();
-    });
-
-    // Manettes VR : gâchette, bouton A (droite) ou X (gauche)
-    document.querySelectorAll(".manette").forEach((manette) => {
-        ["triggerdown", "abuttondown", "xbuttondown"].forEach((bouton) => {
-            manette.addEventListener(bouton, declencher);
-        });
-    });
+    // Vérifie la distance 10 fois par seconde
+    const surveillance = setInterval(() => {
+        if (!scene.camera) return;
+        if (distanceALaRadio() < DISTANCE_DECLENCHEMENT) {
+            clearInterval(surveillance);
+            declencher();
+        }
+    }, 100);
 
     function declencher() {
-        if (mutationFaite || !regardeLaRadio()) return;
+        if (mutationFaite) return;
         mutationFaite = true;
 
         // 1. La radio se tait et les phares s'éteignent en même temps
